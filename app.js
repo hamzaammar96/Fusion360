@@ -77,7 +77,7 @@
         <canvas id="part3d" width="420" height="300" role="img" aria-label="رسم تقني لمحرك مبسّط يُبنى من مسقط ثنائي الأبعاد إلى مجسّم ثلاثي الأبعاد"></canvas>
         ${H.artCaption && !FB.show ? `<figcaption>${H.artCaption}</figcaption>` : ""}
       </figure>
-      ${FB.show ? `<div class="fi-badge"><img src="${FB.icon}" alt="" width="38" height="40"><span class="fi-text"><small>${FB.line1}</small><b>${FB.line2}</b></span></div>` : ""}
+      ${FB.show ? `<a class="fi-badge" href="${FB.url || "https://www.autodesk.com/products/fusion-360/overview"}" target="_blank" rel="noopener" title="Fusion 360 على موقع Autodesk"><img src="${FB.icon}" alt="" width="38" height="40"><span class="fi-text"><small>${FB.line1}</small><b>${FB.line2}</b></span></a>` : ""}
     </div>
   </section>
 

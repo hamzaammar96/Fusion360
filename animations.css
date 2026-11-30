@@ -379,11 +379,15 @@ body, .site-header, .card, details, .price-card, .pace-card, .ticker, .badge, .c
 
 /* ===== شارة Fusion 360 ===== */
 .fi-badge { display:flex; align-items:center; justify-content:center; gap:10px; color:var(--primary); }
-.fi-badge img { width:38px; height:40px; flex:none; }
+.fi-badge img { width:38px; height:40px; flex:none; transition:transform .25s var(--ease); }
+a.fi-badge { text-decoration:none; color:var(--primary); border-radius:12px; padding:4px 6px; }
+a.fi-badge:hover img { transform:translateY(-2px); }
+a.fi-badge:hover b { text-decoration:underline; text-underline-offset:3px; }
+a.fi-badge:focus-visible { outline:3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset:2px; }
 .fi-text { display:flex; flex-direction:column; line-height:1.25; }
 .fi-text small { font-size:.85rem; font-weight:500; color:var(--muted); }
 .fi-text b { font-size:1.05rem; font-weight:700; direction:ltr; text-align:right; }
-[data-theme="dark"] .fi-badge { color:#fff; }
+[data-theme="dark"] .fi-badge, [data-theme="dark"] a.fi-badge { color:#fff; }
 @media (min-width:861px) {
   .hero-grid { position:relative; }
   .fi-badge { position:absolute; left:0; top:0; z-index:2; }

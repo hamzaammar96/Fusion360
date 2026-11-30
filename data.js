@@ -49,14 +49,15 @@ const SITE = {
   // لإيقافه: show: false
   countdown: {
     show: true,
-    deadline: `2026-12-15T23:59:59+02:00`,   // 3 كانون الأول 2026، 11:59 ليلاً بتوقيت بيروت
+    deadline: `2026-12-15T23:59:59+02:00`,   // 15 كانون الأول 2026، 11:59 ليلاً بتوقيت بيروت
     label: `ينتهي التسجيل خلال`,
     units: [`يوم`, `ساعة`, `دقيقة`, `ثانية`]
   },
 
   // ===== شارة Fusion 360 تحت رسم المحرك، على مستوى الأزرار =====
   // لإخفائها: show: false
-  fusionBadge: { show: true, icon: `fusion-360.png`, line1: `صُمّم في`, line2: `Fusion 360` },
+  fusionBadge: { show: true, icon: `fusion-360.png`, line1: `صُمّم في`, line2: `Fusion 360`,
+    url: `https://www.autodesk.com/products/fusion-360/overview#top` },
 
   hero: {
     badges: [`دورة مسجّلة بالعربية`, `للمبتدئين`, `شهادة من Autodesk`],
