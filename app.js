@@ -24,6 +24,9 @@
         CE = S.certificate, HT = S.howTo, I = S.instructor, T = S.testimonials,
         F = S.signup, Q = S.faq, FC = S.finalCta, PC = S.pace || {};
 
+  // شارة Fusion 360
+  const FB = S.fusionBadge || {};
+
   // العدّاد التنازلي
   const CD = S.countdown || {};
   const cdEnd = Date.parse(CD.deadline || "");
@@ -72,8 +75,9 @@
       </div>
       <figure class="hero-art" id="heroArt">
         <canvas id="part3d" width="420" height="300" role="img" aria-label="رسم تقني لمحرك مبسّط يُبنى من مسقط ثنائي الأبعاد إلى مجسّم ثلاثي الأبعاد"></canvas>
-        ${H.artCaption ? `<figcaption>${H.artCaption}</figcaption>` : ""}
+        ${H.artCaption && !FB.show ? `<figcaption>${H.artCaption}</figcaption>` : ""}
       </figure>
+      ${FB.show ? `<div class="fi-badge"><img src="${FB.icon}" alt="" width="38" height="40"><span class="fi-text"><small>${FB.line1}</small><b>${FB.line2}</b></span></div>` : ""}
     </div>
   </section>
 
@@ -264,6 +268,21 @@
   </div>`;
 
   // ===== نموذج التسجيل: قيود الحقول ثم الإرسال =====
+
+  // ===== شارة Fusion 360: على الحاسوب يكون منتصفها على مستوى منتصف الأزرار =====
+  const fiB = document.querySelector(".fi-badge");
+  const fiBtn = document.querySelector(".hero-cta .btn");
+  if (fiB && fiBtn) {
+    const placeBadge = () => {
+      if (getComputedStyle(fiB).position !== "absolute") { fiB.style.top = ""; return; }
+      const g = fiB.parentElement.getBoundingClientRect(), b = fiBtn.getBoundingClientRect();
+      fiB.style.top = Math.round(b.top + b.height / 2 - g.top - fiB.offsetHeight / 2) + "px";
+    };
+    placeBadge();
+    window.addEventListener("resize", placeBadge);
+    window.addEventListener("load", placeBadge);
+    if (document.fonts) document.fonts.ready.then(placeBadge);
+  }
 
   // ===== العدّاد التنازلي: يتحدّث كل ثانية، ويختفي عند انتهاء الموعد =====
   const cdEl = document.getElementById("countdown");

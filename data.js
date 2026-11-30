@@ -54,6 +54,10 @@ const SITE = {
     units: [`يوم`, `ساعة`, `دقيقة`, `ثانية`]
   },
 
+  // ===== شارة Fusion 360 تحت رسم المحرك، على مستوى الأزرار =====
+  // لإخفائها: show: false
+  fusionBadge: { show: true, icon: `fusion-360.png`, line1: `صُمّم في`, line2: `Fusion 360` },
+
   hero: {
     badges: [`دورة مسجّلة بالعربية`, `للمبتدئين`, `شهادة من Autodesk`],
     title: `تعلّم <span class='scribble'>Fusion 360</span> بالعربي من الصفر، وأنهِ الدورة بمشروع حقيقي وشهادة من Autodesk.`,
