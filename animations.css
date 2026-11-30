@@ -377,6 +377,10 @@ body, .site-header, .card, details, .price-card, .pace-card, .ticker, .badge, .c
   .cd-box { flex:1; }
 }
 
+/* ===== الأسئلة الشائعة: علامة + تعود فور بدء الإغلاق ===== */
+#faq details.closing summary::after,
+#curr details.closing summary::after { transform:none; }
+
 /* ===== شارة Fusion 360 ===== */
 .fi-badge { display:flex; align-items:center; justify-content:center; gap:10px; color:var(--primary); }
 .fi-badge img { width:38px; height:40px; flex:none; transition:transform .25s var(--ease); }

@@ -747,4 +747,84 @@
     }
     requestAnimationFrame(loop);
   })();
+
+  /* 10. الأسئلة الشائعة: فتح وإغلاق بحركة ناعمة */
+  (function () {
+    var items = $$("#faq details");
+    if (!items.length || reduce || !Element.prototype.animate) return;
+    var EASE = "cubic-bezier(.2,.7,.1,1)";
+    items.forEach(function (d) {
+      var sum = $("summary", d), body = $(".faq-a", d), anim = null;
+      if (!sum || !body) return;
+      function edges() {
+        var cs = getComputedStyle(d);
+        return parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+      }
+      function run(from, to, opening) {
+        if (anim) anim.cancel();
+        d.style.overflow = "hidden";
+        anim = d.animate({ height: [from + "px", to + "px"] }, { duration: opening ? 380 : 300, easing: EASE });
+        body.animate(opening
+          ? { opacity: [0, 1], transform: ["translateY(-6px)", "none"] }
+          : { opacity: [1, 0], transform: ["none", "translateY(-6px)"] },
+          { duration: opening ? 380 : 220, easing: EASE, fill: opening ? "none" : "forwards" });
+        anim.onfinish = function () {
+          anim = null;
+          if (!opening) { d.open = false; body.getAnimations().forEach(function (a) { a.cancel(); }); }
+          d.classList.remove("closing");
+          d.style.overflow = "";
+        };
+      }
+      sum.addEventListener("click", function (e) {
+        e.preventDefault();
+        var start = d.offsetHeight;
+        if (d.open && !d.classList.contains("closing")) {
+          d.classList.add("closing");
+          run(start, sum.offsetHeight + edges(), false);
+        } else {
+          d.classList.remove("closing");
+          d.open = true;
+          run(start, d.offsetHeight, true);
+        }
+      });
+    });
+  })();
+
+  /* 11. وحدات المنهج: فتح وإغلاق بحركة ناعمة
+     تتحرك قائمة الدروس وحدها، فتبقى الدائرة على الخط ظاهرة كاملة */
+  (function () {
+    var items = $$("#curr details");
+    if (!items.length || reduce || !Element.prototype.animate) return;
+    var EASE = "cubic-bezier(.2,.7,.1,1)";
+    items.forEach(function (d) {
+      var sum = $("summary", d), list = $(".lessons", d), anim = null;
+      if (!sum || !list) return;
+      function frames(opening) {
+        var cs = getComputedStyle(list);
+        var full = { height: list.scrollHeight + "px", paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1 };
+        var zero = { height: "0px", paddingTop: "0px", paddingBottom: "0px", opacity: 0 };
+        return opening ? [zero, full] : [full, zero];
+      }
+      sum.addEventListener("click", function (e) {
+        e.preventDefault();
+        var closing = d.open && !d.classList.contains("closing");
+        if (anim) anim.cancel();
+        list.style.overflow = "hidden";
+        if (closing) {
+          d.classList.add("closing");
+          anim = list.animate(frames(false), { duration: 320, easing: EASE });
+        } else {
+          d.classList.remove("closing");
+          d.open = true;
+          anim = list.animate(frames(true), { duration: 420, easing: EASE });
+        }
+        anim.onfinish = function () {
+          anim = null;
+          if (closing) d.open = false;
+          d.classList.remove("closing");
+          list.style.overflow = "";
+        };
+      });
+    });
+  })();
 })();

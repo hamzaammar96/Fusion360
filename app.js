@@ -133,7 +133,7 @@
           ${m.free ? `<span class="tag">${C.freeLabel}</span>` : ""}
         </summary>
         <ol class="lessons">${m.lessons && m.lessons.length
-          ? map(m.lessons, l => `<li><span>${l.title} ${l.free ? `<em class="tag">مجاني</em>` : ""}</span><span class="muted">${l.duration || ""}</span></li>`)
+          ? map(m.lessons, l => `<li><span><bdi>${l.title}</bdi> ${l.free ? `<em class="tag">مجاني</em>` : ""}</span><span class="muted">${l.duration || ""}</span></li>`)
           : `<li class="muted">${C.emptyLessons}</li>`}</ol>
       </details>`)}</div>
   </div></section>
