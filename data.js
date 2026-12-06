@@ -17,8 +17,8 @@ const SITE = {
   },
 
   contact: {
-    whatsapp: `96171171119`,
-    phoneDisplay: `+961 71 171 119`,
+    whatsapp: `96171813671`,
+    phoneDisplay: `+961 71 813 671`,
     email: `info@robogeex.com`,
     partner: `شريك معتمد من Autodesk`
   },
