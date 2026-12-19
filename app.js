@@ -1,10 +1,48 @@
 (function () {
   const S = SITE;
+  const wa = (msg) => `https://wa.me/${S.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+  // ===== السعر: عرض كانون الأول، أو سعر الويبينار عبر الرابط الخاص =====
+  const OF = S.offer || {}, WB = S.webinar || {};
+  const OLD = S.course.oldPrice;
+  const nowMs = Date.now();
+  const offerEnd = Date.parse(OF.deadline || ""), wbEnd = Date.parse(WB.deadline || "");
+  let isWb = false;
+  try {
+    if (WB.param && new URLSearchParams(location.search).get("w") === WB.param) localStorage.setItem("fx_wb", "1");
+    isWb = localStorage.getItem("fx_wb") === "1";
+  } catch (e) { isWb = !!WB.param && new URLSearchParams(location.search).get("w") === WB.param; }
+  isWb = isWb && wbEnd > nowMs;
+  const MODE = isWb ? "wb" : (OF.show && offerEnd > nowMs ? "offer" : "none");
+  const OFR = MODE === "wb" ? WB : OF;            // نصوص الشريط الحالي
+  if (MODE === "wb") S.course.price = WB.price;
+  else if (MODE === "none" && OLD) S.course.price = OLD; // بعد انتهاء العرض يعود السعر الأساسي
+  const was = MODE !== "none" && OLD ? `بدل <s>${OLD}$</s>` : "";
+
   const fill = (s) => String(s ?? "")
     .replaceAll("{price}", S.course.price)
-    .replaceAll("{free}", S.course.freeLessons);
-  const wa = (msg) => `https://wa.me/${S.contact.whatsapp}?text=${encodeURIComponent(msg)}`;
-  const buyHref = S.course.buyUrl || wa(S.course.buyMessage);
+    .replaceAll("{old}", OLD ?? "")
+    .replaceAll("{was}", was)
+    .replaceAll("{free}", S.course.freeLessons)
+    .replace(/(\d+)\$/g, '<bdi dir="ltr">$1$</bdi>'); // يبقى الرمز بعد الرقم: 60$
+  const buyHref = MODE === "wb" ? wa(WB.buyMessage) : (S.course.buyUrl || wa(S.course.buyMessage));
+
+  const barEnd = MODE === "wb" ? wbEnd : offerEnd;
+  const cdU0 = (S.countdown && S.countdown.units) || ["يوم", "ساعة", "دقيقة", "ثانية"];
+  const offerBar = MODE === "none" ? "" : `
+    <div class="offer-bar${MODE === "wb" ? " wb" : ""}" id="offerBar">
+      <div class="container ob-in">
+        <span class="ob-text">${fill(OFR.text)}</span>
+        <span class="ob-cd" role="timer"><span class="ob-label">${fill(OFR.label)}</span>
+          <span class="ob-boxes">${["d", "h", "m", "s"].map((u, i) => `<span class="ob-box"><b data-o="${u}">--</b><small>${cdU0[i]}</small></span>`).join("")}</span>
+        </span>
+      </div>
+    </div>`;
+  const priceLine = MODE === "none" ? "" : `
+        <div class="hero-price">
+          ${OLD ? `<s>${OLD}$</s>` : ""}<strong>${S.course.price}$</strong>
+          <span class="save">${fill(OFR.badge)}</span>
+        </div>`;
   const map = (arr, fn) => (arr || []).map(fn).join("");
   const head = (eyebrow, title, intro) => `
     ${eyebrow ? `<p class="eyebrow reveal-block">${fill(eyebrow)}</p>` : ""}
@@ -51,7 +89,7 @@
   };
 
   document.getElementById("app").innerHTML = `
-  <header class="site-header"><div class="container nav">
+  <header class="site-header">${offerBar}<div class="container nav">
     <a href="#top" class="logo"><img src="${S.brand.logo}" alt="${S.brand.name}"></a>
     <nav>${map(S.nav, n => `<a href="${n.href}">${n.label}</a>`)}</nav>
         <button type="button" class="theme-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">
@@ -70,7 +108,7 @@
         <div class="cta hero-cta">
           <a class="btn btn-accent btn-glow" href="#signup">${fill(S.buttons.freeHero || S.buttons.free)}<span class="orbit" aria-hidden="true"></span></a>
           <a class="btn btn-outline" href="${buyHref}" target="_blank">${fill(S.buttons.buy)}</a>${cdHTML}
-        </div>
+        </div>${priceLine}
         <p class="small muted">${fill(H.note)}</p>
       </div>
       <figure class="hero-art" id="heroArt">
@@ -107,7 +145,9 @@
       <ul class="checklist" data-stagger>${map(P.features, f => `<li>${fill(f)}</li>`)}</ul></div>
     <div class="price-card reveal-block">
       <p class="muted">${P.cardTitle}</p>
-      <div class="price"><strong>${S.course.price}</strong> <span>${P.priceUnit}</span></div>
+      ${MODE !== "none" ? `<span class="price-flag">${fill(OFR.badge)}</span>` : ""}
+      <div class="price">${MODE !== "none" && OLD ? `<s class="old">${OLD}$</s>` : ""}<strong>${S.course.price}</strong> <span>${P.priceUnit}</span></div>
+      ${MODE !== "none" ? `<p class="small price-offer">${fill(OFR.cardNote)}</p>` : ""}
       <p class="small">${fill(P.priceNote)}</p>
       <div class="stack">
         <a class="btn btn-accent" href="${buyHref}" target="_blank">${fill(S.buttons.buy)}</a>
@@ -116,7 +156,9 @@
       <p class="muted small">${P.paymentsTitle}</p>
       <div class="chips">${map(P.payments, p => {
         const label = p.label || p;
-        const url = p.online ? buyHref : wa(`مرحباً، أريد شراء دورة Fusion 360 والدفع عبر ${label}`);
+        const url = MODE === "wb"
+          ? wa(`${WB.buyMessage}\nطريقة الدفع: ${label}`)
+          : (p.online ? buyHref : wa(`مرحباً، أريد شراء دورة Fusion 360 والدفع عبر ${label}`));
         return `<a class="chip chip-link" href="${url}" target="_blank">${label}</a>`;
       })}</div>
       <p class="small muted">${P.paymentsNote}</p>
@@ -264,7 +306,7 @@
 
   <div class="mobile-bar">
     <a class="btn btn-accent" href="#signup">${fill(S.buttons.free)}</a>
-    <a class="btn btn-outline" href="${buyHref}" target="_blank">اشترِ · ${S.course.price}$</a>
+    <a class="btn btn-outline" href="${buyHref}" target="_blank">${fill(`اشترِ · ${S.course.price}$ {was}`)}</a>
   </div>`;
 
   // ===== نموذج التسجيل: قيود الحقول ثم الإرسال =====
@@ -304,6 +346,26 @@
     cdTimer = setInterval(tickCd, 1000);
   }
 
+  // ===== عدّاد شريط العرض: يتحدّث كل ثانية، والصفحة تُحدَّث عند انتهاء العرض =====
+  const obEl = document.getElementById("offerBar");
+  if (obEl) {
+    const pad2 = n => String(n).padStart(2, "0");
+    const oc = u => obEl.querySelector(`[data-o="${u}"]`);
+    const oD = oc("d"), oH = oc("h"), oM = oc("m"), oS = oc("s");
+    let obTimer = null;
+    const tickOb = () => {
+      const left = barEnd - Date.now();
+      if (left <= 0) { clearInterval(obTimer); location.reload(); return; }
+      const sec = Math.floor(left / 1000);
+      oD.textContent = pad2(Math.floor(sec / 86400));
+      oH.textContent = pad2(Math.floor(sec % 86400 / 3600));
+      oM.textContent = pad2(Math.floor(sec % 3600 / 60));
+      oS.textContent = pad2(sec % 60);
+    };
+    tickOb();
+    obTimer = setInterval(tickOb, 1000);
+  }
+
   // ===== القياس: أحداث Meta Pixel و Google Analytics =====
   const track = (fbEvent, gaEvent, params = {}) => {
     try { if (window.fbq) fbq("track", fbEvent, params); } catch (e) {}
@@ -315,7 +377,7 @@
     const href = a.getAttribute("href") || "";
     const buyViaWa = href.startsWith("https://wa.me/") && decodeURIComponent(href).includes("أريد شراء");
     if (href === buyHref || buyViaWa) {
-      track("InitiateCheckout", "begin_checkout", { value: S.course.price, currency: "USD", method: buyViaWa ? "whatsapp" : "online" });
+      track("InitiateCheckout", "begin_checkout", { value: S.course.price, currency: "USD", method: buyViaWa ? "whatsapp" : "online", offer: MODE });
     } else if (href.startsWith("https://wa.me/")) {
       track("Contact", "contact", { method: "whatsapp" });
     }

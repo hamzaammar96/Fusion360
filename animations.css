@@ -406,3 +406,47 @@ a.fi-badge:focus-visible { outline:3px solid color-mix(in srgb, var(--accent) 45
   .anim .reveal-block { opacity:1; translate:none; }
   .howto .card::before { transform:scaleX(1); }
 }
+
+/* ===== شريط العرض أعلى الصفحة ===== */
+.offer-bar { background:var(--primary); color:#fff; font-size:.95rem; line-height:1.4; }
+.ob-in { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px 18px; padding:7px 0; text-align:center; }
+.ob-text b { font-weight:700; }
+.ob-text .ob-new { color:var(--accent); font-size:1.12em; }
+.ob-text s { color:#9fb0c4; }
+.ob-cd { display:inline-flex; align-items:center; gap:8px; }
+.ob-label { font-size:.85rem; color:#c9d3df; }
+.ob-boxes { display:inline-flex; gap:4px; }
+.ob-box { display:inline-flex; align-items:baseline; gap:2px; padding:2px 7px; border-radius:7px;
+  background:rgba(255,255,255,.1); }
+.ob-box b { font-variant-numeric:tabular-nums; font-weight:700; }
+.ob-box small { font-size:.68rem; color:#c9d3df; }
+.ob-box:last-child { background:var(--accent); }
+.ob-box:last-child small { color:#fff; }
+/* شريط الويبينار برتقالي */
+.offer-bar.wb { background:var(--accent); }
+.offer-bar.wb .ob-new { color:#fff; text-decoration:underline; text-underline-offset:4px; }
+.offer-bar.wb s, .offer-bar.wb .ob-label, .offer-bar.wb .ob-box small { color:rgba(255,255,255,.85); }
+.offer-bar.wb .ob-box { background:rgba(0,0,0,.16); }
+.offer-bar.wb .ob-box:last-child { background:var(--primary); }
+html:has(.offer-bar) { scroll-padding-top:140px; }
+
+/* ===== السعر المشطوب ===== */
+.hero-price { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin:2px 0 10px; }
+.hero-price s { color:var(--muted); font-size:1.2rem; text-decoration-thickness:2px; }
+.hero-price strong { color:var(--accent); font-size:2.1rem; font-weight:700; line-height:1; }
+.hero-price .save, .price-flag { background:color-mix(in srgb, var(--accent) 12%, #fff); color:var(--accent);
+  border-radius:999px; padding:3px 12px; font-size:.85rem; font-weight:700; }
+.price-flag { justify-self:start; }
+.price s.old { display:block; color:var(--muted); font-size:1.35rem; font-weight:500; margin-bottom:4px; text-decoration-thickness:2px; }
+.price-offer { color:var(--accent); font-weight:700; }
+.btn s { opacity:.65; font-weight:500; }
+[data-theme="dark"] .hero-price .save,
+[data-theme="dark"] .price-flag { background:color-mix(in srgb, var(--accent) 20%, transparent); }
+
+@media (max-width:860px) {
+  .offer-bar { font-size:.86rem; }
+  .ob-in { gap:4px 10px; padding:6px 0; }
+  .ob-label { display:none; }
+  html:has(.offer-bar) { scroll-padding-top:136px; }
+  .hero-price strong { font-size:1.8rem; }
+}
