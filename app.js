@@ -23,6 +23,7 @@
     .replaceAll("{price}", S.course.price)
     .replaceAll("{old}", OLD ?? "")
     .replaceAll("{was}", was)
+    .replaceAll("{wb}", WB.price ?? "")
     .replaceAll("{free}", S.course.freeLessons)
     .replace(/(\d+)\$/g, '<bdi dir="ltr">$1$</bdi>'); // يبقى الرمز بعد الرقم: 60$
   const buyHref = MODE === "wb" ? wa(WB.buyMessage) : (S.course.buyUrl || wa(S.course.buyMessage));
@@ -38,6 +39,22 @@
         </span>
       </div>
     </div>`;
+  // إعلان الويبينار: لكل الزوّار (غير القادمين من رابط الويبينار) حتى موعد promoUntil
+  const PR = WB.promo || {};
+  const promoOn = MODE !== "wb" && PR.show && Date.parse(PR.promoUntil || "") > nowMs;
+  const promoHref = PR.url || wa(PR.message || "");
+  const promoBox = (cls) => !promoOn ? "" : `
+        <div class="wb-promo ${cls}">
+          <div class="wbp-txt">
+            <b class="wbp-title">${fill(PR.title)}</b>
+            <span class="wbp-when">${fill(PR.when)}</span>
+            <span class="wbp-text">${fill(PR.text)}</span>
+          </div>
+          <div class="wbp-btns">
+            <a class="btn btn-sm wbp-btn" href="${promoHref}" target="_blank" rel="noopener" data-wbreg>${fill(PR.button)}</a>
+            ${PR.zoomUrl ? `<a class="btn btn-sm wbp-zoom" href="${PR.zoomUrl}" target="_blank" rel="noopener" data-wbreg>${fill(PR.zoomButton || "Zoom")}</a>` : ""}
+          </div>
+        </div>`;
   const priceLine = MODE === "none" ? "" : `
         <div class="hero-price">
           ${OLD ? `<s>${OLD}$</s>` : ""}<strong>${S.course.price}$</strong>
@@ -108,7 +125,7 @@
         <div class="cta hero-cta">
           <a class="btn btn-accent btn-glow" href="#signup">${fill(S.buttons.freeHero || S.buttons.free)}<span class="orbit" aria-hidden="true"></span></a>
           <a class="btn btn-outline" href="${buyHref}" target="_blank">${fill(S.buttons.buy)}</a>${cdHTML}
-        </div>${priceLine}
+        </div>${priceLine}${promoBox("in-hero")}
         <p class="small muted">${fill(H.note)}</p>
       </div>
       <figure class="hero-art" id="heroArt">
@@ -148,7 +165,7 @@
       ${MODE !== "none" ? `<span class="price-flag">${fill(OFR.badge)}</span>` : ""}
       <div class="price">${MODE !== "none" && OLD ? `<s class="old">${OLD}$</s>` : ""}<strong>${S.course.price}</strong> <span>${P.priceUnit}</span></div>
       ${MODE !== "none" ? `<p class="small price-offer">${fill(OFR.cardNote)}</p>` : ""}
-      <p class="small">${fill(P.priceNote)}</p>
+      <p class="small">${fill(P.priceNote)}</p>${promoBox("in-card")}
       <div class="stack">
         <a class="btn btn-accent" href="${buyHref}" target="_blank">${fill(S.buttons.buy)}</a>
         <a class="btn btn-outline" href="#signup">${fill(S.buttons.free)}</a>
@@ -375,6 +392,7 @@
     const a = e.target.closest("a");
     if (!a) return;
     const href = a.getAttribute("href") || "";
+    if (a.hasAttribute("data-wbreg")) { track("Lead", "sign_up", { content_name: "Webinar registration" }); return; }
     const buyViaWa = href.startsWith("https://wa.me/") && decodeURIComponent(href).includes("أريد شراء");
     if (href === buyHref || buyViaWa) {
       track("InitiateCheckout", "begin_checkout", { value: S.course.price, currency: "USD", method: buyViaWa ? "whatsapp" : "online", offer: MODE });

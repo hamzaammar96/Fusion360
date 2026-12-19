@@ -450,3 +450,32 @@ html:has(.offer-bar) { scroll-padding-top:140px; }
   html:has(.offer-bar) { scroll-padding-top:136px; }
   .hero-price strong { font-size:1.8rem; }
 }
+
+/* ===== إعلان الويبينار ===== */
+.wb-promo { display:flex; align-items:center; gap:12px 16px; flex-wrap:wrap; justify-content:space-between;
+  margin:4px 0 12px; padding:12px 16px; border-radius:16px; max-width:620px;
+  background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, #fff), #fff);
+  border:1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); }
+.wbp-txt { display:flex; flex-direction:column; gap:1px; line-height:1.55; }
+.wbp-title { color:var(--primary); font-size:1.02rem; }
+.wbp-when { color:var(--accent); font-weight:700; font-size:.9rem; }
+.wbp-text { color:var(--text); font-size:.92rem; }
+.wbp-text b { color:var(--accent); font-size:1.08em; }
+.wbp-text s { color:var(--muted); }
+.wbp-btn { background:var(--primary); color:#fff; flex:none; }
+.wbp-btn:hover { filter:brightness(1.2); transform:translateY(-1px); }
+.wb-promo.in-card { margin:4px 0 0; }
+.wb-promo.in-card .wbp-btn { width:100%; }
+[data-theme="dark"] .wb-promo { background:linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, #132131), #132131); }
+[data-theme="dark"] .wbp-title { color:#fff; }
+[data-theme="dark"] .wbp-btn { background:var(--accent); }
+@media (max-width:860px) { .wb-promo .wbp-btn { width:100%; } }
+.wbp-btns { display:flex; gap:8px; flex-wrap:wrap; flex:none; }
+.wbp-zoom { border:2px solid var(--primary); color:var(--primary); background:transparent; }
+.wbp-zoom:hover { background:var(--primary); color:#fff; }
+[data-theme="dark"] .wbp-zoom { border-color:#fff; color:#fff; }
+.wb-promo.in-card .wbp-btns { width:100%; }
+.wb-promo.in-card .wbp-btns .btn { flex:1; }
+@media (max-width:860px) { .wbp-btns { width:100%; } .wbp-btns .btn { flex:1; width:auto !important; } }
+.wbp-btns .btn { white-space:nowrap; }
+@media (max-width:860px) { .wbp-btns .btn { padding:8px 12px; font-size:.9rem; } .wbp-btns .wbp-btn { flex:1.7; } }
