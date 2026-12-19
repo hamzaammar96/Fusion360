@@ -490,3 +490,21 @@ html:has(.offer-bar) { scroll-padding-top:140px; }
 @media (max-width:860px) {
   .wb-promo.in-hero { margin-top:20px; padding:14px 16px; border-radius:16px; }
 }
+
+/* السعر الكبير في وسط إعلان الويبينار */
+.wbp-price { display:flex; flex-direction:column; align-items:center; gap:2px; line-height:1; }
+.wbp-price s { color:var(--muted); font-size:1.25rem; text-decoration-thickness:2px; }
+.wbp-price strong { color:var(--accent); font-size:3.2rem; font-weight:700; line-height:1.05; }
+.wbp-off { margin-top:4px; background:#d6331f; color:#fff; font-weight:700; font-size:.95rem;
+  padding:4px 14px; border-radius:999px; box-shadow:0 6px 16px -6px rgba(214,51,31,.6);
+  animation:offPulse 3s ease-in-out infinite; }
+@keyframes offPulse { 0%,100% { transform:scale(1); } 8% { transform:scale(1.1); } 16% { transform:scale(1); } }
+@media (min-width:861px) {
+  .wb-promo.in-hero { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+  .wb-promo.in-hero .wbp-btns { justify-self:end; }
+}
+@media (max-width:860px) {
+  .wbp-price { flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px 12px; width:100%; }
+  .wbp-price strong { font-size:2.4rem; }
+  .wbp-off { margin-top:0; }
+}

@@ -24,8 +24,9 @@
     .replaceAll("{old}", OLD ?? "")
     .replaceAll("{was}", was)
     .replaceAll("{wb}", WB.price ?? "")
+    .replaceAll("{off}", OLD && WB.price ? Math.round((OLD - WB.price) / OLD * 100) : "")
     .replaceAll("{free}", S.course.freeLessons)
-    .replace(/(\d+)\$/g, '<bdi dir="ltr">$1$</bdi>'); // يبقى الرمز بعد الرقم: 60$
+    .replace(/(\d+)([$%])/g, '<bdi dir="ltr">$1$2</bdi>'); // يبقى الرمز بعد الرقم: 60$ و58%
   const buyHref = MODE === "wb" ? wa(WB.buyMessage) : (S.course.buyUrl || wa(S.course.buyMessage));
 
   const barEnd = MODE === "wb" ? wbEnd : offerEnd;
@@ -48,8 +49,12 @@
           <div class="wbp-txt">
             <b class="wbp-title">${fill(PR.title)}</b>
             <span class="wbp-when">${fill(PR.when)}</span>
-            <span class="wbp-text">${fill(PR.text)}</span>
+            <span class="wbp-text">${fill(cls === "in-hero" && PR.textShort ? PR.textShort : PR.text)}</span>
           </div>
+          ${cls === "in-hero" ? `<div class="wbp-price">
+            ${OLD ? `<s>${fill(OLD + "$")}</s>` : ""}<strong>${fill(WB.price + "$")}</strong>
+            <span class="wbp-off">${fill(PR.offLabel || "")}</span>
+          </div>` : ""}
           <div class="wbp-btns">
             <a class="btn btn-sm wbp-btn" href="${promoHref}" target="_blank" rel="noopener" data-wbreg>${fill(PR.button)}</a>
             ${PR.zoomUrl ? `<a class="btn btn-sm wbp-zoom" href="${PR.zoomUrl}" target="_blank" rel="noopener" data-wbreg>${fill(PR.zoomButton || "Zoom")}</a>` : ""}
