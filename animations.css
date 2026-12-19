@@ -479,3 +479,14 @@ html:has(.offer-bar) { scroll-padding-top:140px; }
 @media (max-width:860px) { .wbp-btns { width:100%; } .wbp-btns .btn { flex:1; width:auto !important; } }
 .wbp-btns .btn { white-space:nowrap; }
 @media (max-width:860px) { .wbp-btns .btn { padding:8px 12px; font-size:.9rem; } .wbp-btns .wbp-btn { flex:1.7; } }
+
+/* إعلان الويبينار في الأعلى: بعرض الصفحة مثل بطاقات الأرقام */
+.wb-promo.in-hero { max-width:none; margin:32px 0 0; padding:20px 28px; border-radius:22px; gap:14px 24px; }
+.wb-promo.in-hero .wbp-title { font-size:1.15rem; }
+.wb-promo.in-hero .wbp-when, .wb-promo.in-hero .wbp-text { font-size:.98rem; }
+@media (min-width:861px) {
+  .wb-promo.in-hero .wbp-btns .btn { padding:11px 24px; font-size:1rem; }
+}
+@media (max-width:860px) {
+  .wb-promo.in-hero { margin-top:20px; padding:14px 16px; border-radius:16px; }
+}

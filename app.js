@@ -125,7 +125,7 @@
         <div class="cta hero-cta">
           <a class="btn btn-accent btn-glow" href="#signup">${fill(S.buttons.freeHero || S.buttons.free)}<span class="orbit" aria-hidden="true"></span></a>
           <a class="btn btn-outline" href="${buyHref}" target="_blank">${fill(S.buttons.buy)}</a>${cdHTML}
-        </div>${priceLine}${promoBox("in-hero")}
+        </div>${priceLine}
         <p class="small muted">${fill(H.note)}</p>
       </div>
       <figure class="hero-art" id="heroArt">
@@ -134,6 +134,7 @@
       </figure>
       ${FB.show ? `<a class="fi-badge" href="${FB.url || "https://www.autodesk.com/products/fusion-360/overview"}" target="_blank" rel="noopener" title="Fusion 360 على موقع Autodesk"><img src="${FB.icon}" alt="" width="38" height="40"><span class="fi-text"><small>${FB.line1}</small><b>${FB.line2}</b></span></a>` : ""}
     </div>
+    ${promoOn ? `<div class="container">${promoBox("in-hero")}</div>` : ""}
   </section>
 
   <section class="pace" id="pace"><div class="container">
